@@ -1,0 +1,21 @@
+{
+  "name": "maltego-graph-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Maltego Grafik Tahlil Platformasi",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "maltego",
+    "graph",
+    "osint",
+    "analysis",
+    "backend"
+  ],
+  "author": "",
+  "license": "MIT"
+}

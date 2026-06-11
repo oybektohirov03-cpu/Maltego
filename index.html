@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maltego Backend | Grafik Tahlil API Platformasi</title>
+  <meta name="description" content="Maltego Grafik Tahlil Platformasi uchun autentifikatsiya, OCR, entity extraction, graph API va real-time analysis backend arxitekturasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          <strong>Maltego Backend</strong>
+          <small>Graph intelligence API</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#architecture">Arxitektura</a>
+        <a href="#api">API Flow</a>
+        <a href="BMI/auth.html">Demo Login</a>
+        <a class="nav-cta" href="BMI/index.html">Platformani ochish</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Maltego graph analysis backend</div>
+          <h1>Rasm, OCR va entitylardan aqlli graph backend yarating</h1>
+          <p>
+            Maltego Backend foydalanuvchi yuklagan rasmni qabul qiladi, OCR va obyekt tahlilidan entitylarni ajratadi,
+            ular orasidagi aloqalarni hisoblaydi va frontendga node-edge formatida tayyor graph API qaytaradi.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#api">API jarayonini ko'rish</a>
+            <a class="btn btn-secondary" href="BMI/index.html">Dashboardga o'tish</a>
+          </div>
+
+          <div class="hero-stats">
+            <article>
+              <strong>12+</strong>
+              <span>Backend modullar</span>
+            </article>
+            <article>
+              <strong>30+</strong>
+              <span>API endpointlar</span>
+            </article>
+            <article>
+              <strong>Live</strong>
+              <span>Progress stream</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-window">
+            <div class="window-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="profile-card">
+              <div>
+                <small>Input</small>
+                <strong>Image/PDF</strong>
+              </div>
+              <div>
+                <small>Pipeline</small>
+                <strong>OCR + AI</strong>
+              </div>
+              <div>
+                <small>Output</small>
+                <strong>Graph JSON</strong>
+              </div>
+            </div>
+
+            <div class="chat-preview">
+              <div class="message user">Rasm ichidan domen, IP, email va zaifliklarni ajrat.</div>
+              <div class="message ai">18 ta entity, 24 ta relationship va 4 ta risk signal topildi. Graph tayyor.</div>
+            </div>
+
+            <div class="mini-grid">
+              <article>
+                <small>Auth</small>
+                <strong>JWT</strong>
+              </article>
+              <article>
+                <small>Storage</small>
+                <strong>Files + DB</strong>
+              </article>
+              <article>
+                <small>Graph</small>
+                <strong>Nodes/Edges</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="partners">
+        <span>Backend stack</span>
+        <div>
+          <b>Auth</b>
+          <b>Upload</b>
+          <b>OCR</b>
+          <b>Entity API</b>
+          <b>Graph Engine</b>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading">
+          <div class="eyebrow">Asosiy imkoniyatlar</div>
+          <h2>Maltego frontendini real ma'lumot bilan ta'minlaydigan backend</h2>
+          <p>Backend faqat login API emas. U rasmni qabul qilishdan tortib graph hosil qilish va exportgacha bo'lgan butun tahlil jarayonini boshqaradi.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card accent-one">
+            <h3>Secure Authentication</h3>
+            <p>Register, login, logout, refresh token, role-based access va sessiya nazorati bilan himoyalangan kirish tizimi.</p>
+          </article>
+          <article class="feature-card accent-two">
+            <h3>Image Upload Service</h3>
+            <p>PNG, JPG, WEBP va PDF fayllarni tekshiradi, metadata yozadi, checksum hisoblaydi va analysis jobga bog'laydi.</p>
+          </article>
+          <article class="feature-card accent-three">
+            <h3>OCR Pipeline</h3>
+            <p>Rasm ichidagi text, confidence, bounding box va regionlarni ajratib, keyingi entity extraction bosqichiga uzatadi.</p>
+          </article>
+          <article class="feature-card accent-four">
+            <h3>Entity Extraction</h3>
+            <p>Domen, DNS, IP, email, server, telefon, subdomen, joylashuv va zaiflik signallarini normalizatsiya qiladi.</p>
+          </article>
+          <article class="feature-card accent-five">
+            <h3>Relationship Engine</h3>
+            <p>Entitylar orasida resolves_to, hosted_on, mentioned_near, risk_signal kabi bog'lanishlarni confidence bilan yaratadi.</p>
+          </article>
+          <article class="feature-card accent-six">
+            <h3>Graph API</h3>
+            <p>Frontend canvas uchun tayyor node-edge JSON, maxsus graph viewlar, filterlar va detail panel ma'lumotlarini beradi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section comparison" id="architecture">
+        <div class="section-heading">
+          <div class="eyebrow">Backend arxitekturasi</div>
+          <h2>Modulli, xavfsiz va kengaytirishga tayyor server tuzilmasi</h2>
+        </div>
+
+        <div class="comparison-wrap">
+          <div class="country-cards">
+            <article class="country-card">
+              <div class="country-top">
+                <h3>API Gateway</h3>
+                <span>Request validation</span>
+              </div>
+              <ul>
+                <li>CORS va rate limit</li>
+                <li>JWT authorization</li>
+                <li>DTO/schema validation</li>
+                <li>Request ID tracing</li>
+              </ul>
+            </article>
+            <article class="country-card">
+              <div class="country-top">
+                <h3>Analysis Worker</h3>
+                <span>Async processing</span>
+              </div>
+              <ul>
+                <li>Preprocessing</li>
+                <li>OCR va object detection</li>
+                <li>Entity normalization</li>
+                <li>Relationship mapping</li>
+              </ul>
+            </article>
+            <article class="country-card">
+              <div class="country-top">
+                <h3>Graph Store</h3>
+                <span>Investigation memory</span>
+              </div>
+              <ul>
+                <li>Projects va analysis jobs</li>
+                <li>Entities va relationships</li>
+                <li>Evidence va confidence</li>
+                <li>Audit logs va exports</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="comparison-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Qism</th>
+                  <th>Vazifasi</th>
+                  <th>Natija</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Auth Service</td>
+                  <td>Foydalanuvchini tekshiradi</td>
+                  <td>Access token</td>
+                </tr>
+                <tr>
+                  <td>Upload Service</td>
+                  <td>Faylni qabul qiladi</td>
+                  <td>File metadata</td>
+                </tr>
+                <tr>
+                  <td>Analysis Queue</td>
+                  <td>Tahlilni backgroundda yuritadi</td>
+                  <td>Progress events</td>
+                </tr>
+                <tr>
+                  <td>Graph Builder</td>
+                  <td>Entity va edge yaratadi</td>
+                  <td>Graph JSON</td>
+                </tr>
+                <tr>
+                  <td>Export Service</td>
+                  <td>Natijani yuklab olishga tayyorlaydi</td>
+                  <td>JSON, CSV, PDF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="api">
+        <div class="section-heading">
+          <div class="eyebrow">API Flow</div>
+          <h2>Frontend bilan ulanish uchun aniq backend jarayoni</h2>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div>
+              <small>Step 01</small>
+              <h3>POST /auth/login</h3>
+              <p>Foydalanuvchi email va parol bilan kiradi. Backend access token va refresh token qaytaradi.</p>
+            </div>
+            <a class="text-link" href="BMI/auth.html">Auth oynani ochish</a>
+          </article>
+          <article class="module-card">
+            <div>
+              <small>Step 02</small>
+              <h3>POST /projects/:id/files</h3>
+              <p>Rasm yoki PDF yuklanadi. Backend MIME type, hajm, checksum va metadata tekshiruvini bajaradi.</p>
+            </div>
+            <a class="text-link" href="BMI/index.html">Upload ko'rish</a>
+          </article>
+          <article class="module-card">
+            <div>
+              <small>Step 03</small>
+              <h3>POST /analysis</h3>
+              <p>Analysis job queuega tushadi. Frontend progress stream orqali har bir bosqichni jonli ko'radi.</p>
+            </div>
+            <a class="text-link" href="BMI/index.html">Tahlilni ochish</a>
+          </article>
+          <article class="module-card">
+            <div>
+              <small>Step 04</small>
+              <h3>GET /analysis/:id/graph</h3>
+              <p>Backend node, edge, confidence, source region va relationship explanationlarni qaytaradi.</p>
+            </div>
+            <a class="text-link" href="BMI/index.html">Graph dashboard</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section steps">
+        <div class="section-heading">
+          <div class="eyebrow">Pipeline</div>
+          <h2>Backend tahlilni 6 bosqichda bajaradi</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article>
+            <span>01</span>
+            <h3>Upload qabul qilish</h3>
+            <p>Fayl validate qilinadi, saqlanadi va project ichida ro'yxatga olinadi.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>OCR tahlil</h3>
+            <p>Matn, koordinata, confidence va manba regionlar ajratib olinadi.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Entity parsing</h3>
+            <p>Regex, rule va AI yordamida domen, IP, email, telefon, serverlar topiladi.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Graph yaratish</h3>
+            <p>Entitylar tugunlarga, aloqalar edge larga aylantiriladi va frontendga tayyorlanadi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section assistant-section">
+        <div class="assistant-panel">
+          <div class="section-heading left">
+            <div class="eyebrow">Security layer</div>
+            <h2>Maltego backend xavfsizlikni birinchi o'ringa qo'yadi</h2>
+            <p>Har bir endpoint token bilan himoyalanadi, har bir upload tekshiriladi va har bir muhim harakat audit logga yoziladi.</p>
+          </div>
+
+          <div class="assistant-layout">
+            <div class="assistant-chat">
+              <div class="assistant-bubble ai">JWT access token 30 daqiqalik, refresh token esa hash holatda saqlanadi.</div>
+              <div class="assistant-bubble user">Upload endpointni qanday himoyalaymiz?</div>
+              <div class="assistant-bubble ai">MIME validation, file size limit, checksum, rate limit va malware scan hook qo'shiladi.</div>
+            </div>
+
+            <div class="assistant-side">
+              <article>
+                <small>Password</small>
+                <strong>Hash only</strong>
+              </article>
+              <article>
+                <small>Access</small>
+                <strong>JWT + RBAC</strong>
+              </article>
+              <article>
+                <small>Logs</small>
+                <strong>Immutable audit trail</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonials">
+        <div class="section-heading">
+          <div class="eyebrow">Backend natijalari</div>
+          <h2>Frontendga kerak bo'ladigan tayyor ma'lumotlar</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <article>
+            <p>"Graph canvas uchun node va edge lar id, type, label, confidence va sourceRegion bilan qaytadi."</p>
+            <strong>Graph response</strong>
+          </article>
+          <article>
+            <p>"Detail panel uchun evidence, explanation, matched text va related nodes alohida saqlanadi."</p>
+            <strong>Relationship context</strong>
+          </article>
+          <article>
+            <p>"Export service JSON, CSV, PDF report va GraphML formatlariga tayyor qilib quriladi."</p>
+            <strong>Export module</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section pricing">
+        <div class="section-heading">
+          <div class="eyebrow">Deployment</div>
+          <h2>Backendni productionga chiqarish uchun kerakli qatlamlar</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <small>API</small>
+            <h3>Node/FastAPI</h3>
+            <p>REST endpointlar, Swagger docs, request validation va auth middleware.</p>
+            <a href="#api" class="btn btn-secondary">API flow</a>
+          </article>
+          <article class="price-card featured">
+            <small>Data</small>
+            <h3>PostgreSQL</h3>
+            <p>Users, projects, files, analysis jobs, entities, relationships, exports va audit logs.</p>
+            <a href="#architecture" class="btn btn-primary">Arxitektura</a>
+          </article>
+          <article class="price-card">
+            <small>Worker</small>
+            <h3>Redis Queue</h3>
+            <p>OCR, object detection, entity extraction va graph building background joblari.</p>
+            <a href="BMI/index.html" class="btn btn-secondary">Demo</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section faq">
+        <div class="section-heading">
+          <div class="eyebrow">Savollar</div>
+          <h2>Backend bo'yicha qisqa javoblar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Bu backend nimani qiladi?</summary>
+            <p>Foydalanuvchi, fayl, analysis job, OCR natijasi, entitylar, relationshiplar va graph response jarayonini boshqaradi.</p>
+          </details>
+          <details>
+            <summary>OCR real bo'lishi kerakmi?</summary>
+            <p>Ha, productionda Tesseract, EasyOCR, PaddleOCR yoki cloud OCR provider ulanishi mumkin.</p>
+          </details>
+          <details>
+            <summary>Frontend graphga qanday ma'lumot oladi?</summary>
+            <p>Frontend `/analysis/:id/graph` endpointidan nodes, edges, summary, confidence va evidence ma'lumotlarini oladi.</p>
+          </details>
+          <details>
+            <summary>Security qismi bormi?</summary>
+            <p>JWT, refresh token, password hash, RBAC, CORS, rate limit, upload validation va audit log talab qilinadi.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section cta-section">
+        <div class="cta-card">
+          <div>
+            <div class="eyebrow">Maltego backend</div>
+            <h2>Graph tahlil platformasini real backend bilan ulashga tayyorlang</h2>
+            <p>Auth, upload, OCR, analysis, graph va export jarayonlari bitta aniq backend arxitekturasida jamlanadi.</p>
+          </div>
+          <form class="cta-form">
+            <input type="text" placeholder="Backend moduli">
+            <input type="email" placeholder="API endpoint">
+            <button type="button" class="btn btn-primary">Spec tayyor</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Maltego Backend</strong>
+        <p>Grafik tahlil, OCR va OSINT entitylar uchun backend arxitektura.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#architecture">Arxitektura</a>
+        <a href="#api">API Flow</a>
+        <a href="BMI/auth.html">Login</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

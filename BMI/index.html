@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maltego Grafik Tahlil Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="appRoot" class="app-shell">
+    <header class="topbar panel">
+      <div class="brand">
+        <div class="brand-mark">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Tahlil Ish Maydoni</p>
+          <h1>Maltego Grafik Tahlil Platformasi</h1>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="tool primary">
+          <input id="imageUpload" type="file" accept="image/*" hidden>
+          <span>Rasm Yuklash</span>
+        </label>
+        <button id="runAnalysisBtn" class="tool accent">Tahlilni Boshlash</button>
+        <button id="analysisWindowBtn" class="tool">Grafik Hisobot</button>
+        <button id="exportBtn" class="tool">Eksport</button>
+        <button id="saveViewBtn" class="tool">Korinishni Saqlash</button>
+        <button id="resetBtn" class="tool">Grafni Tozalash</button>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="search-wrap">
+          <input id="globalSearch" type="search" placeholder="Domen, IP, email yoki serverni qidiring">
+        </label>
+        <div class="theme-menu">
+          <button id="themeToggle" class="icon-button theme-toggle" type="button" aria-label="Kun yoki tun rejimini tanlash" aria-expanded="false">
+            <span class="moon-icon" aria-hidden="true"></span>
+          </button>
+          <div id="themeDropdown" class="theme-dropdown hidden" role="menu" aria-label="Rang rejimi">
+            <button class="theme-option active" type="button" data-theme-option="dark" role="menuitem">Tun</button>
+            <button class="theme-option" type="button" data-theme-option="light" role="menuitem">Kun</button>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button id="profileToggle" class="profile-chip" type="button">AN</button>
+          <div id="profileDropdown" class="profile-dropdown hidden">
+            <strong id="profileName">Foydalanuvchi</strong>
+            <p id="profileEmail" class="muted">email@example.com</p>
+            <button id="logoutBtn" class="tool profile-logout" type="button">Chiqish</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="left-sidebar panel">
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Aniqlangan Obyektlar</h2>
+            <span id="entityCount" class="badge">0</span>
+          </div>
+          <label class="search-wrap narrow">
+            <input id="entitySearch" type="search" placeholder="Entitylarni saralash">
+          </label>
+          <div id="filterChips" class="chips"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Entitylar Royxati</h2>
+            <span class="muted">Jonli</span>
+          </div>
+          <div id="entityList" class="entity-list"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>OCR Parchalar</h2>
+            <span class="muted">Ajratib olindi</span>
+          </div>
+          <div id="ocrList" class="ocr-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="graph-stage panel">
+          <div class="graph-topline">
+            <div>
+              <p class="eyebrow">Boglanish Tahlili</p>
+              <h2 id="workspaceTitle">Barcha Tarmoqlar Grafigi</h2>
+            </div>
+            <div class="canvas-controls">
+              <button class="icon-button" data-zoom="out">-</button>
+              <button class="icon-button" data-zoom="reset">Mos</button>
+              <button class="icon-button" data-zoom="in">+</button>
+            </div>
+          </div>
+
+          <section class="view-switcher panel-lite">
+            <div class="section-heading compact">
+              <h3>Maxsus Grafiklar</h3>
+              <span id="graphStats" class="muted">Tugunlar: 0 | Aloqalar: 0</span>
+            </div>
+            <div id="analysisViews" class="chips view-chips"></div>
+          </section>
+
+          <div class="analysis-strip">
+            <div class="progress-card">
+              <div class="section-heading">
+                <h3>Tahlil Jarayoni</h3>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progressBarFill" class="progress-fill"></div>
+              </div>
+              <div id="timeline" class="timeline"></div>
+            </div>
+
+            <div class="preview-card">
+              <div class="section-heading">
+                <h3>Manba Korinishi</h3>
+                <span id="previewMeta" class="muted">Rasm yoq</span>
+              </div>
+              <div id="previewPane" class="preview-pane empty">
+                <p>Rasm yuklang. Tahlildan keyin offshore entity, IPv4, AS, telefon, netblock, MX/NS, document, domain, DNS name, email, WHOIS, joylashuv, kategoriya, industry va zaifliklar grafikda chiqadi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-shell">
+            <div id="emptyState" class="empty-state">
+              <h3>Graf tayyor emas</h3>
+              <p>Rasm yuklab tahlilni ishga tushiring. Natijada legenddagi barcha toifalar va ularning boglanishlari alohida grafik rejimlarida ochiladi.</p>
+            </div>
+            <div id="graphViewport" class="graph-viewport">
+              <svg id="graphSvg" viewBox="0 0 1200 760" role="img" aria-label="Grafik korinish"></svg>
+            </div>
+            <div id="legend" class="legend"></div>
+          </div>
+        </section>
+
+        <section class="console panel">
+          <div class="section-heading">
+            <h2>Faollik Konsoli</h2>
+            <span id="statusPill" class="status-pill idle">Kutilmoqda</span>
+          </div>
+          <div id="logList" class="log-list"></div>
+        </section>
+      </main>
+
+      <aside class="right-sidebar panel">
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Umumiy Korinish</h2>
+            <span class="muted">Mini xarita</span>
+          </div>
+          <div id="overviewMap" class="overview-map"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Zaiflik Kuzatuvi</h2>
+            <span class="muted">Risk signal</span>
+          </div>
+          <div id="riskMetrics" class="risk-metrics">
+            <div class="risk-metric-card">
+              <span>Jami risk</span>
+              <strong>0</strong>
+            </div>
+            <div class="risk-metric-card">
+              <span>Critical</span>
+              <strong>0</strong>
+            </div>
+            <div class="risk-metric-card">
+              <span>High</span>
+              <strong>0</strong>
+            </div>
+            <div class="risk-metric-card">
+              <span>Medium</span>
+              <strong>0</strong>
+            </div>
+          </div>
+          <div id="vulnerabilitySummary" class="relationship-panel">
+            <div class="explanation-card">
+              <strong>Zaifliklar hali hisoblanmagan</strong>
+              <p>Tahlil ishga tushgach xavfli tugunlar va ularning ta'sir doirasi shu yerda ko'rinadi.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Exploit Yollari</h2>
+            <span class="muted">Prioritet</span>
+          </div>
+          <div id="attackPaths" class="relationship-panel">
+            <div class="explanation-card">
+              <strong>Exploit yo'llari tayyor emas</strong>
+              <p>Zaifliklar va aktivlar o'rtasidagi xavf yo'llari tahlildan keyin chiqadi.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Batafsil Korish</h2>
+            <span class="muted">Tanlov</span>
+          </div>
+          <div id="detailPanel" class="detail-panel empty">
+            <p>Hech qanday tugun tanlanmagan.</p>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Boglanish Izohi</h2>
+            <span class="muted">Nega ulangan</span>
+          </div>
+          <div id="relationshipPanel" class="relationship-panel">
+            <div class="explanation-card">
+              <strong>OCR andozasi boyicha moslik</strong>
+              <p>Rasm ichidan topilgan domen, email, telefon va IP formatlari avtomatik boglandi.</p>
+            </div>
+            <div class="explanation-card">
+              <strong>Infratuzilma yaqinligi</strong>
+              <p>Server, DNS va subdomenlar bir xil infratuzilma ichida guruhlandi.</p>
+            </div>
+            <div class="explanation-card">
+              <strong>Hududiy iz</strong>
+              <p>Joylashuv va kontakt malumotlari bir manba bilan boglangan bolsa alohida korsatiladi.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

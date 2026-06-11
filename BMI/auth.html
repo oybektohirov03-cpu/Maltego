@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maltego Grafik Tahlil Platformasi | Kirish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section class="auth-page-shell">
+    <div class="auth-shell">
+      <div class="auth-card panel">
+        <h1 class="auth-welcome-title">Maltego Grafik Tahlil Platformasiga Xush Kelibsiz !</h1>
+
+        <div class="auth-header">
+          <div>
+            <p class="eyebrow">Autentifikatsiya</p>
+            <h2>Xavfsiz Kirish</h2>
+          </div>
+          <span id="sessionIndicator" class="status-pill idle">Sessiya yopiq</span>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="loginTab" class="auth-tab active" type="button">Kirish</button>
+          <button id="registerTab" class="auth-tab" type="button">Ro'yxatdan o'tish</button>
+          <button id="forgotTab" class="auth-tab" type="button">Parolni tiklash</button>
+        </div>
+
+        <div id="authMessage" class="auth-message"></div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            <span>Email</span>
+            <input id="loginEmail" type="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Parol</span>
+            <input id="loginPassword" type="password" placeholder="Parolingizni kiriting" required>
+          </label>
+          <label class="checkbox-row">
+            <input id="rememberMe" type="checkbox">
+            <span>Meni eslab qol</span>
+          </label>
+          <button class="tool accent auth-submit" type="submit">Tizimga kirish</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>
+            <span>Ism</span>
+            <input id="registerFirstName" type="text" placeholder="Ismingiz" required>
+          </label>
+          <label>
+            <span>Familiya</span>
+            <input id="registerLastName" type="text" placeholder="Familiyangiz" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="registerEmail" type="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Parol</span>
+            <input id="registerPassword" type="password" placeholder="Kuchli parol yarating" required>
+          </label>
+          <label>
+            <span>Parolni tasdiqlang</span>
+            <input id="registerConfirmPassword" type="password" placeholder="Parolni qayta kiriting" required>
+          </label>
+          <label class="checkbox-row">
+            <input id="termsAccepted" type="checkbox" required>
+            <span>Foydalanish shartlariga roziman</span>
+          </label>
+          <div id="passwordChecklist" class="password-checklist"></div>
+          <button class="tool accent auth-submit" type="submit">Hisob yaratish</button>
+        </form>
+
+        <form id="forgotForm" class="auth-form hidden">
+          <label>
+            <span>Email</span>
+            <input id="forgotEmail" type="email" placeholder="Tiklash uchun email" required>
+          </label>
+          <button class="tool auth-submit" type="submit">Tiklash havolasini yuborish</button>
+        </form>
+
+        <div class="auth-footer">
+          <p id="lastLoginInfo" class="muted">Oxirgi kirish: mavjud emas</p>
+          <p class="muted">Kirishdan keyin foydalanuvchi asosiy grafik dashboardga yo'naltiriladi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrant AI Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell auth-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          <strong>Migrant AI</strong>
+          <small>Access platform</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="assistant.html">Assistant</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="auth.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="auth-layout">
+      <section class="auth-copy">
+        <div class="eyebrow">Welcome back</div>
+        <h1>Migrant AI platformasiga kiring</h1>
+        <p>Hisob yaratib AI yordamchi, dashboard, migration checklist va saved plans bo'limlaridan foydalaning.</p>
+
+        <div class="auth-benefits">
+          <article class="surface-card">
+            <strong>Personalized planning</strong>
+            <p>Kasbingiz va maqsadingizga qarab individual migration yo'riqnomasi.</p>
+          </article>
+          <article class="surface-card">
+            <strong>Document tracking</strong>
+            <p>Hujjatlar holati, deadline va missing items nazorati.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-tabs">
+          <button class="tab-btn active" type="button" data-tab-target="loginTab">Login</button>
+          <button class="tab-btn" type="button" data-tab-target="registerTab">Register</button>
+        </div>
+
+        <div class="tab-pane active" id="loginTab">
+          <form class="auth-form">
+            <label>Email
+              <input type="email" placeholder="you@example.com">
+            </label>
+            <label>Password
+              <input type="password" placeholder="********">
+            </label>
+            <button class="btn btn-primary" type="button">Kirish</button>
+          </form>
+        </div>
+
+        <div class="tab-pane" id="registerTab">
+          <form class="auth-form">
+            <label>Full name
+              <input type="text" placeholder="Ismingiz">
+            </label>
+            <label>Email
+              <input type="email" placeholder="you@example.com">
+            </label>
+            <label>Password
+              <input type="password" placeholder="Kamida 8 belgi">
+            </label>
+            <button class="btn btn-primary" type="button">Ro'yxatdan o'tish</button>
+          </form>
+        </div>
+
+        <div class="trust-note">
+          <span>Multilingual support:</span>
+          <b>UZ</b>
+          <b>RU</b>
+          <b>EN</b>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

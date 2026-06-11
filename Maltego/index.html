@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Analysis Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="rail left-rail">
+      <div class="brand">
+        <div class="brand-mark">LX</div>
+        <div>
+          <p class="meta-label">Investigation Client</p>
+          <h1>LinkScope X</h1>
+        </div>
+      </div>
+
+      <section class="panel tool-panel">
+        <div class="panel-titlebar">
+          <h2>Entity Palette</h2>
+          <span>Drag Source</span>
+        </div>
+        <div class="palette-search-wrap">
+          <input id="entitySearch" class="search-input" type="text" placeholder="Search entities">
+        </div>
+        <div class="entity-list">
+          <button class="entity-chip active" data-filter="all">All</button>
+          <button class="entity-chip" data-filter="person">Person</button>
+          <button class="entity-chip" data-filter="company">Company</button>
+          <button class="entity-chip" data-filter="domain">Domain</button>
+          <button class="entity-chip" data-filter="email">Email</button>
+          <button class="entity-chip" data-filter="location">Location</button>
+          <button class="entity-chip" data-filter="phone">Phone</button>
+        </div>
+      </section>
+
+      <section class="panel tool-panel">
+        <div class="panel-titlebar">
+          <h2>Running Transforms</h2>
+          <span>Favorites</span>
+        </div>
+        <div class="transform-stack">
+          <button class="transform-card" data-action="enrich">To DNS Records</button>
+          <button class="transform-card" data-action="neighbors">Expand Connectivity</button>
+          <button class="transform-card" data-action="infrastructure">To Infrastructure</button>
+          <button class="transform-card" data-action="timeline">Trace Timeline</button>
+          <button class="transform-card" data-action="collection">Collect WHOIS</button>
+        </div>
+      </section>
+
+      <section class="panel tool-panel">
+        <div class="panel-titlebar">
+          <h2>Workspace</h2>
+          <span>Current</span>
+        </div>
+        <div class="stat-grid">
+          <div>
+            <span class="meta-label">Graph</span>
+            <strong>Atlas Case</strong>
+          </div>
+          <div>
+            <span class="meta-label">Nodes</span>
+            <strong id="nodeCount">06</strong>
+          </div>
+          <div>
+            <span class="meta-label">Links</span>
+            <strong>11</strong>
+          </div>
+          <div>
+            <span class="meta-label">Layout</span>
+            <strong>Organic</strong>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="center-stage">
+      <header class="workspace-header panel">
+        <div class="workspace-headline">
+          <p class="meta-label">Open Graph</p>
+          <h2>atlas-investigation.mtgx</h2>
+        </div>
+        <div class="workspace-tools">
+          <div class="query-box">
+            <span class="meta-label">Search</span>
+            <input id="graphSearch" class="search-input compact-input" type="text" placeholder="Search graph entities">
+          </div>
+          <button class="toolbar-btn subtle" id="commandBtn">Command</button>
+          <button class="toolbar-btn subtle">Import</button>
+          <button class="toolbar-btn subtle">Export</button>
+          <button class="toolbar-btn primary" id="focusModeBtn">Focus</button>
+        </div>
+      </header>
+
+      <section class="transform-ribbon panel">
+        <div class="ribbon-group">
+          <span class="meta-label">Transforms</span>
+          <button class="ribbon-btn" data-action="enrich">Enrich</button>
+          <button class="ribbon-btn" data-action="neighbors">Neighbors</button>
+          <button class="ribbon-btn" data-action="infrastructure">Infrastructure</button>
+          <button class="ribbon-btn" data-action="timeline">Timeline</button>
+        </div>
+        <div class="ribbon-group">
+          <span class="meta-label">Layout</span>
+          <button class="ribbon-btn ghost">Organic</button>
+          <button class="ribbon-btn ghost">Hierarchical</button>
+          <button class="ribbon-btn ghost">Circular</button>
+        </div>
+        <div class="ribbon-status">
+          <span class="meta-label">Selected</span>
+          <strong id="selectionLabel">Elena Ward</strong>
+        </div>
+      </section>
+
+      <section class="graph-surface panel">
+        <div class="surface-topline">
+          <div class="surface-badge">
+            <span class="meta-label">Machine</span>
+            <strong>Live Graph Context</strong>
+          </div>
+          <div class="surface-controls">
+            <button class="mini-btn">+</button>
+            <button class="mini-btn">-</button>
+            <button class="mini-btn">Fit</button>
+          </div>
+        </div>
+
+        <svg class="graph-lines" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="160" y1="120" x2="420" y2="210"></line>
+          <line x1="420" y1="210" x2="690" y2="125"></line>
+          <line x1="420" y1="210" x2="290" y2="382"></line>
+          <line x1="420" y1="210" x2="628" y2="360"></line>
+          <line x1="690" y1="125" x2="918" y2="244"></line>
+          <line x1="628" y1="360" x2="918" y2="244"></line>
+          <line x1="290" y1="382" x2="628" y2="360"></line>
+          <line x1="160" y1="120" x2="290" y2="382"></line>
+        </svg>
+
+        <div class="node-grid">
+          <button class="node-card person selected" style="left: 8%; top: 12%;" data-name="Elena Ward" data-type="Person" data-detail="Initial target entity linked to multiple artifacts and outbound communications." data-confidence="92%" data-connections="07" data-first-seen="2026-03-18" data-status="Escalated" data-property-a="Role: Research Contractor" data-property-b="Region: Tashkent" data-property-c="Risk: Medium">
+            <span class="node-type">Person</span>
+            <strong>Elena Ward</strong>
+            <small>Seed entity</small>
+          </button>
+
+          <button class="node-card company" style="left: 31%; top: 24%;" data-name="Atlas Group" data-type="Company" data-detail="Corporate hub connecting domain, email, telecom and location records." data-confidence="96%" data-connections="11" data-first-seen="2026-03-11" data-status="Monitored" data-property-a="Sector: Logistics" data-property-b="Registration: Active" data-property-c="Exposure: High">
+            <span class="node-type">Company</span>
+            <strong>Atlas Group</strong>
+            <small>Central hub</small>
+          </button>
+
+          <button class="node-card domain" style="left: 57%; top: 13%;" data-name="atlas-node.net" data-type="Domain" data-detail="Observed in DNS history, certificates and shared operational mailbox trails." data-confidence="91%" data-connections="06" data-first-seen="2026-03-14" data-status="Active" data-property-a="Registrar: Namecheap" data-property-b="NS: Cloudflare" data-property-c="SSL: Present">
+            <span class="node-type">Domain</span>
+            <strong>atlas-node.net</strong>
+            <small>DNS node</small>
+          </button>
+
+          <button class="node-card location" style="left: 18%; top: 55%;" data-name="Tashkent Hub" data-type="Location" data-detail="Physical office location appearing in filings, travel patterns and login metadata." data-confidence="83%" data-connections="04" data-first-seen="2026-03-20" data-status="Verified" data-property-a="City: Tashkent" data-property-b="Visits: 14" data-property-c="Shared By: 3 entities">
+            <span class="node-type">Location</span>
+            <strong>Tashkent Hub</strong>
+            <small>Geo anchor</small>
+          </button>
+
+          <button class="node-card email" style="left: 49%; top: 52%;" data-name="ops@atlas-node.net" data-type="Email" data-detail="Operational mailbox used in support, onboarding and bulk notifications." data-confidence="87%" data-connections="05" data-first-seen="2026-03-16" data-status="Queued" data-property-a="MX: Resolved" data-property-b="Breaches: 0" data-property-c="Inbox Role: Ops">
+            <span class="node-type">Email</span>
+            <strong>ops@atlas-node.net</strong>
+            <small>Operational mail</small>
+          </button>
+
+          <button class="node-card phone" style="left: 77%; top: 33%;" data-name="+998 90 555 01 77" data-type="Phone" data-detail="Contact number co-occurring with support desk flows and business registration records." data-confidence="79%" data-connections="03" data-first-seen="2026-03-22" data-status="Review" data-property-a="Carrier: Ucell" data-property-b="Type: Mobile" data-property-c="Activity: Moderate">
+            <span class="node-type">Phone</span>
+            <strong>+998 90 555 01 77</strong>
+            <small>Telecom</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="result-dock panel">
+        <div class="panel-titlebar dock-header">
+          <div class="dock-tabs">
+            <button class="dock-tab active" data-tab="results">Results</button>
+            <button class="dock-tab" data-tab="activity">Activity</button>
+            <button class="dock-tab" data-tab="notes">Notes</button>
+          </div>
+          <span class="meta-label">Press `/` or `Ctrl+K`</span>
+        </div>
+
+        <div class="dock-pane active" data-pane="results">
+          <div class="results-table">
+            <div class="results-row results-head">
+              <span>Entity</span>
+              <span>Type</span>
+              <span>Weight</span>
+              <span>Status</span>
+            </div>
+            <div class="results-row">
+              <span>atlas-node.net</span>
+              <span>Domain</span>
+              <span>0.91</span>
+              <span class="status-pill active">Active</span>
+            </div>
+            <div class="results-row">
+              <span>ops@atlas-node.net</span>
+              <span>Email</span>
+              <span>0.87</span>
+              <span class="status-pill queued">Queued</span>
+            </div>
+            <div class="results-row">
+              <span>+998 90 555 01 77</span>
+              <span>Phone</span>
+              <span>0.79</span>
+              <span class="status-pill review">Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-pane" data-pane="activity">
+          <div class="feed-list">
+            <div class="feed-item">
+              <span class="feed-time">11:42</span>
+              <p>Infrastructure transform resolved a shared DNS provider.</p>
+            </div>
+            <div class="feed-item">
+              <span class="feed-time">11:30</span>
+              <p>Email entity inherited links from the selected company node.</p>
+            </div>
+            <div class="feed-item">
+              <span class="feed-time">11:21</span>
+              <p>Graph layout refreshed after node expansion.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-pane" data-pane="notes">
+          <textarea class="notes-box" placeholder="Analyst notes...">Atlas Group remains the strongest pivot point across communications, infrastructure and physical presence.</textarea>
+        </div>
+      </section>
+    </main>
+
+    <aside class="rail right-rail">
+      <section class="panel inspector-panel">
+        <div class="panel-titlebar">
+          <h2>Property View</h2>
+          <span id="detailType">Person</span>
+        </div>
+        <h3 id="detailName">Elena Ward</h3>
+        <p id="detailCopy" class="detail-copy">Initial target entity linked to multiple artifacts and outbound communications.</p>
+        <div class="inspector-metrics">
+          <div>
+            <span class="meta-label">Confidence</span>
+            <strong id="detailConfidence">92%</strong>
+          </div>
+          <div>
+            <span class="meta-label">Connections</span>
+            <strong id="detailConnections">07</strong>
+          </div>
+          <div>
+            <span class="meta-label">First Seen</span>
+            <strong id="detailFirstSeen">2026-03-18</strong>
+          </div>
+          <div>
+            <span class="meta-label">Status</span>
+            <strong id="detailStatus">Escalated</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel inspector-panel">
+        <div class="panel-titlebar">
+          <h2>Properties</h2>
+          <span>Selected</span>
+        </div>
+        <div class="property-list">
+          <div class="property-row"><span>Field A</span><strong id="propertyA">Role: Research Contractor</strong></div>
+          <div class="property-row"><span>Field B</span><strong id="propertyB">Region: Tashkent</strong></div>
+          <div class="property-row"><span>Field C</span><strong id="propertyC">Risk: Medium</strong></div>
+        </div>
+      </section>
+
+      <section class="panel inspector-panel">
+        <div class="panel-titlebar">
+          <h2>Collections</h2>
+          <span>Queues</span>
+        </div>
+        <div class="queue-list">
+          <div class="queue-item"><span>DNS Sweep</span><strong>Pending</strong></div>
+          <div class="queue-item"><span>WHOIS Lookup</span><strong>Running</strong></div>
+          <div class="queue-item"><span>Mail Infra</span><strong>Ready</strong></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="command-palette" id="commandPalette" aria-hidden="true">
+    <div class="command-dialog">
+      <div class="panel-titlebar">
+        <h2>Command Palette</h2>
+        <button class="toolbar-btn subtle" id="closeCommandBtn">Close</button>
+      </div>
+      <input id="commandInput" class="search-input command-input" type="text" placeholder="Search transforms, layouts, entities">
+      <div class="command-list">
+        <button class="command-item" data-command="Run enrichment on selected entity">Run enrichment on selected entity</button>
+        <button class="command-item" data-command="Expand one hop from current selection">Expand one hop from current selection</button>
+        <button class="command-item" data-command="Open timeline for selected artifact">Open timeline for selected artifact</button>
+        <button class="command-item" data-command="Generate case summary snapshot">Generate case summary snapshot</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

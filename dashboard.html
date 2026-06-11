@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrant AI Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          <strong>Migrant AI</strong>
+          <small>User dashboard</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="assistant.html">Assistant</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="auth.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <section class="page-hero compact">
+        <div>
+          <div class="eyebrow">Control center</div>
+          <h1>Migration journey dashboard</h1>
+          <p>Bu sahifa foydalanuvchining progressi, saved countries, deadline'lar va checklist holatini ko'rsatadi.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-stats">
+        <article class="metric-card">
+          <small>Overall readiness</small>
+          <strong>82%</strong>
+          <p>Oxirgi 7 kunda +6%</p>
+        </article>
+        <article class="metric-card">
+          <small>Saved countries</small>
+          <strong>4</strong>
+          <p>Germany, Canada, Poland, Netherlands</p>
+        </article>
+        <article class="metric-card">
+          <small>Open tasks</small>
+          <strong>7</strong>
+          <p>3 tasi ustuvor</p>
+        </article>
+        <article class="metric-card">
+          <small>Upcoming deadline</small>
+          <strong>12 Apr</strong>
+          <p>Passport translation submit</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="surface-card">
+          <div class="panel-head">
+            <strong>Checklist progress</strong>
+            <span>62% completed</span>
+          </div>
+          <div class="progress-list">
+            <div>
+              <label>Passport and ID</label>
+              <div class="progress-bar"><span style="width: 100%"></span></div>
+            </div>
+            <div>
+              <label>CV and cover letter</label>
+              <div class="progress-bar"><span style="width: 80%"></span></div>
+            </div>
+            <div>
+              <label>Language certificate</label>
+              <div class="progress-bar"><span style="width: 55%"></span></div>
+            </div>
+            <div>
+              <label>Translated diploma</label>
+              <div class="progress-bar"><span style="width: 35%"></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <div class="panel-head">
+            <strong>Recommended countries</strong>
+            <span>AI generated</span>
+          </div>
+          <div class="country-stack">
+            <div class="country-line">
+              <b>Germany</b>
+              <span>Best for tech jobs and long-term stability</span>
+            </div>
+            <div class="country-line">
+              <b>Canada</b>
+              <span>Strong immigration programs and family support</span>
+            </div>
+            <div class="country-line">
+              <b>Netherlands</b>
+              <span>English-friendly market for IT specialists</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card wide">
+          <div class="panel-head">
+            <strong>Upcoming timeline</strong>
+            <span>Next 14 days</span>
+          </div>
+          <div class="timeline-list">
+            <div><b>29 Mar</b><span>Resume review with AI assistant</span></div>
+            <div><b>31 Mar</b><span>Passport translation agency confirmation</span></div>
+            <div><b>04 Apr</b><span>Apply for 5 shortlisted roles</span></div>
+            <div><b>09 Apr</b><span>Collect bank statement and proof of funds</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card wide">
+          <div class="panel-head">
+            <strong>AI alerts</strong>
+            <span>Important notices</span>
+          </div>
+          <div class="alert-list">
+            <div class="alert-item warning">Diploma translation hali tayyor emas, bu visa package ni kechiktirishi mumkin.</div>
+            <div class="alert-item info">Germaniya uchun CV formatini Europass usuliga yaqinlashtirish tavsiya etiladi.</div>
+            <div class="alert-item success">Passport va identity document bloki to'liq tayyor.</div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

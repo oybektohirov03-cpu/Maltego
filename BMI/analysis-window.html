@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maltego Grafik Tahlil Platformasi | Grafik Hisobot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="analytics-window-body">
+  <main class="analytics-window-shell">
+    <section class="analytics-hero panel">
+      <div>
+        <p class="eyebrow">Registratsiyadan Keyingi Oyna</p>
+        <h1>Maltego Grafik Tahlil Platformasi</h1>
+        <p id="analyticsIntro" class="auth-copy">
+          Sayt va foydalanuvchilar faoliyati alohida grafik bloklarda tahlil qilinadi.
+        </p>
+      </div>
+      <div class="analytics-hero-meta">
+        <div class="security-card">
+          <strong>Sayt oqimi</strong>
+          <p>Domen, trafig va xavfsizlik ko'rsatkichlari alohida chiqariladi.</p>
+        </div>
+        <div class="security-card">
+          <strong>Foydalanuvchi oqimi</strong>
+          <p>Faol foydalanuvchilar, sessiyalar va o'sish dinamikasi ko'rsatiladi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel analytics-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sayt Statistikasi</p>
+            <h2>Sayt grafik tahlili</h2>
+          </div>
+          <span class="badge">Alohida</span>
+        </div>
+        <div id="siteMetrics" class="analytics-metrics"></div>
+        <div class="chart-block">
+          <div class="chart-header">
+            <strong>Haftalik trafik grafigi</strong>
+            <span class="muted">So'nggi 7 kun</span>
+          </div>
+          <div id="siteTrafficChart" class="line-chart"></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-header">
+            <strong>Sayt modullari bo'yicha yuklama</strong>
+            <span class="muted">Foizlarda</span>
+          </div>
+          <div id="siteBars" class="bar-chart"></div>
+        </div>
+      </article>
+
+      <article class="panel analytics-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Foydalanuvchi Statistikasi</p>
+            <h2>Foydalanuvchi grafik tahlili</h2>
+          </div>
+          <span class="badge">Alohida</span>
+        </div>
+        <div id="userMetrics" class="analytics-metrics"></div>
+        <div class="chart-block">
+          <div class="chart-header">
+            <strong>Kunlik faol foydalanuvchilar</strong>
+            <span class="muted">So'nggi 7 kun</span>
+          </div>
+          <div id="userTrafficChart" class="line-chart"></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-header">
+            <strong>Foydalanuvchi segmentlari</strong>
+            <span class="muted">Foizlarda</span>
+          </div>
+          <div id="userBars" class="bar-chart"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./analysis-window.js"></script>
+</body>
+</html>

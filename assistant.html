@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrant AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          <strong>Migrant AI</strong>
+          <small>Assistant workspace</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="assistant.html">Assistant</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="auth.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <section class="page-hero">
+        <div>
+          <div class="eyebrow">Smart planning</div>
+          <h1>AI Assistant bilan migratsiya rejangizni jonli tarzda tuzing</h1>
+          <p>Bu sahifada foydalanuvchi AI bilan muloqot qiladi, davlat tanlaydi, hujjatlar va next action bo'yicha tavsiyalar oladi.</p>
+        </div>
+        <div class="badge-row">
+          <span class="soft-badge">Visa planning</span>
+          <span class="soft-badge">Job abroad</span>
+          <span class="soft-badge">Documents</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="workspace-panel">
+          <div class="panel-head">
+            <strong>AI chat</strong>
+            <span>Session active</span>
+          </div>
+          <div class="workspace-chat">
+            <div class="assistant-bubble ai">Salom! Menga maqsadingizni ayting: ishlash, o'qish yoki family migration.</div>
+            <div class="assistant-bubble user">Men 3 yillik frontend developer'man. Germaniya va Niderlandiya orasidan tanlamoqchiman.</div>
+            <div class="assistant-bubble ai">Siz uchun Germaniya maosh va demand bo'yicha kuchli, Niderlandiya esa ingliz tilida ish topish nuqtai nazaridan qulayroq.</div>
+            <div class="assistant-bubble ai">Agar xohlasangiz, men visa readiness, salary outlook va required documents ro'yxatini chiqaraman.</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" placeholder="Savolingizni yozing...">
+            <button class="btn btn-primary" type="button">Yuborish</button>
+          </div>
+        </div>
+
+        <aside class="workspace-side">
+          <article class="side-card">
+            <small>Recommended track</small>
+            <strong>Germany Skilled Worker</strong>
+            <p>Kasbingiz va tajribangiz bo'yicha eng barqaror yo'nalish.</p>
+          </article>
+          <article class="side-card">
+            <small>Required documents</small>
+            <ul class="clean-list">
+              <li>Passport copy</li>
+              <li>Updated CV</li>
+              <li>Diploma and transcript</li>
+              <li>Language certificate</li>
+            </ul>
+          </article>
+          <article class="side-card">
+            <small>AI score</small>
+            <strong>84/100</strong>
+            <p>Til sertifikati va translated diploma qo'shilsa readiness darajasi oshadi.</p>
+          </article>
+        </aside>
+      </section>
+
+      <section class="dual-grid">
+        <article class="surface-card">
+          <div class="panel-head">
+            <strong>Country comparison snapshot</strong>
+            <span>Live insight</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Germany</th>
+                <th>Netherlands</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Salary potential</td>
+                <td>High</td>
+                <td>High</td>
+              </tr>
+              <tr>
+                <td>English-friendly</td>
+                <td>Medium</td>
+                <td>High</td>
+              </tr>
+              <tr>
+                <td>Visa simplicity</td>
+                <td>Medium</td>
+                <td>Medium</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="surface-card">
+          <div class="panel-head">
+            <strong>Next actions</strong>
+            <span>7-day plan</span>
+          </div>
+          <div class="timeline-list">
+            <div><b>Day 1</b><span>CV ni Yevropa formatiga moslang</span></div>
+            <div><b>Day 2</b><span>Passport va diplom scan'larini tayyorlang</span></div>
+            <div><b>Day 3</b><span>Til sertifikati statusini tekshiring</span></div>
+            <div><b>Day 4</b><span>Germaniya va Niderlandiya vakansiyalarini shortlist qiling</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

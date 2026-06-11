@@ -1,0 +1,106 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Maltego Grafik Tahlil Backend API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service health",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register user",
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login user",
+        "responses": {
+          "200": {
+            "description": "Authenticated"
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "summary": "List projects",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "Create project",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/projects/{projectId}/files": {
+      "get": {
+        "summary": "List project files",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "Upload image or PDF",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "Uploaded" } }
+      }
+    },
+    "/api/projects/{projectId}/analysis": {
+      "post": {
+        "summary": "Start analysis",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Queued" } }
+      }
+    },
+    "/api/analysis/{analysisId}/graph": {
+      "get": {
+        "summary": "Get analysis graph",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "analysisId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Graph" } }
+      }
+    },
+    "/api/analysis/{analysisId}/graph/views/{viewType}": {
+      "get": {
+        "summary": "Get filtered graph view",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "analysisId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "viewType", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Filtered graph" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
